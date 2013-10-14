@@ -1,1 +1,1 @@
-Welcome to the ipt-netflow wiki!
+Announcements at https://twitter.com/ipt_netflow
