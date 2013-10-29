@@ -1,7 +1,4 @@
-Lockdep
--------
-
-Linux supports builtin lock validator [**lockdep**](https://www.kernel.org/doc/Documentation/lockdep-design.txt). To enable it recompile the kernel with appropriate `CONFIG_DEBUG_*` `.config` options. Note that some options considerably slow down the kernel. On my test set up I enabled only these:
+Linux supports builtin lock validator [**lockdep**](https://www.kernel.org/doc/Documentation/lockdep-design.txt). To enable it recompile the kernel with appropriate `CONFIG_DEBUG_*` `.config` options. Note that some options considerably slow down the kernel, so this is not suitable for production boxes. On my test set up I enabled only these:
 
 ```
 debian6:/usr/src/linux-source-2.6.32# grep CONFIG_DEBUG .config
