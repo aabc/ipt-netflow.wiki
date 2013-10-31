@@ -82,3 +82,6 @@ Disassembly of section .data:
                 tuple.protocol  = currenthdr;
     3f47:       41 80 ff 88             cmp    $0x88,%r15b
 ```
+
+### Additional info:
+* https://www.kernel.org/doc/Documentation/oops-tracing.txt
