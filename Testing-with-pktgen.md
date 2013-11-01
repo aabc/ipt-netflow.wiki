@@ -50,7 +50,7 @@ Note that **vnet2**, **XX.X.XXX.XX**, and **YY:YY:YY:YY:YY:YY** should be replac
 
 This script will generate UDP packets on **vnet2** device (which is device if particular virtual machine), source will be random IPs in the network **10.0.0.0/16**, destination will be virtual box's IP **XX.X.XXX.XX**.
 
-#### Useful links:
+#### Etc.
 * https://www.kernel.org/doc/Documentation/networking/scaling.txt
 
 It could be useful to do something like this:
