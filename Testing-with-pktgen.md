@@ -46,7 +46,7 @@ pgset vnet2 dst_mac YY:YY:YY:YY:YY:YY
 
 pgset pgctrl start
 ```
-*Note* that **vnet2**, **XX.X.XXX.XX**, and **YY:YY:YY:YY:YY:YY** should be replaced with appropriate strings. Also note to take mac address string *YY:YY:YY:YY:YY:YY* from inside of virtual box, and not from hardware node interface.
+*Note* that **vnet2**, **XX.X.XXX.XX**, and **YY:YY:YY:YY:YY:YY** should be replaced with appropriate strings. Also note to take MAC address string *YY:YY:YY:YY:YY:YY* from inside of virtual box, and not from hardware node interface, otherwise generated packets will not reach it.
 
 This script will generate UDP packets on **vnet2** device (which is device if particular virtual machine), source will be random IPs in the network **10.0.0.0/16**, destination will be virtual box's IP **XX.X.XXX.XX**.
 
