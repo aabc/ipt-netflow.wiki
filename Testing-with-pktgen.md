@@ -2,9 +2,10 @@ Networking stress test with [pktgen](https://www.kernel.org/doc/Documentation/ne
 
 #### On virtual box under KVM:
 ```
-2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
-    link/ether YY:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
-    inet XX.X.XXX.XX/24 brd xx.x.xxx.255 scope global eth0
+ virtual# ip addr
+ 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
+     link/ether YY:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
+     inet XX.X.XXX.XX/24 brd xx.x.xxx.255 scope global eth0
 ```
 Pktgen generating UDP packets so system will naturally send ICMP (unreach) replies, which can saturate unnecessarily your intranet, to avoid these replies we **should** drop pktgen traffic *after* it's accounted in NETFLOW:
 ```
@@ -15,8 +16,9 @@ Note `-I` options. **After** that's done **insert** NETFLOW target so it goes **
 
 #### On KVM host hardware node:
 ```
-75: vnet2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 500
-    link/ether ZZ:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
+ host# ip addr
+ 75: vnet2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 500
+     link/ether ZZ:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
 ```
 _Note_ that MAC address on the host interface will be **not** exactly the same as inside of virtual box.
 
