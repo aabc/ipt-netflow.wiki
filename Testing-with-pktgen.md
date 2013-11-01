@@ -1,29 +1,29 @@
 Networking stress test with [pktgen](https://www.kernel.org/doc/Documentation/networking/pktgen.txt). Pktgen have limitations, as it can generate UDP packets only (thus TCP is untested), and it can only *inject* outgoing packets into the device. To avoid second limitation I use KVM *virtual* box (where loaded ipt_NETFLOW.ko which needs to be tested).
 
 #### On virtual box under KVM:
-```
+```bash
  virtual# ip addr
  2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
      link/ether YY:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
      inet XX.X.XXX.XX/24 brd xx.x.xxx.255 scope global eth0
 ```
 Pktgen generating UDP packets so system will naturally send ICMP (unreach) replies, which can saturate unnecessarily your intranet, to avoid these replies we **should** drop pktgen traffic *after* it's accounted in NETFLOW:
-```
+```bash
  virtual# iptables -I INPUT -s 10.0.0.0/8 -j DROP
  virtual# iptables -I OUTPUT -d 10.0.0.0/8 -j DROP
 ```
 Note `-I` options. **After** that's done **insert** NETFLOW target so it goes **before** DROP target in INPUT chain.
 
 #### On KVM host hardware node:
-```
- host# ip addr
+```bash
+ hw_node# ip addr
  75: vnet2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 500
      link/ether ZZ:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
 ```
 _Note_ that MAC address on the host interface will be **not** exactly the same as inside of virtual box.
 
 pktgen script:
-```
+```bash
 #!/bin/bash
 
 set -e
