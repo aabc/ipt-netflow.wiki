@@ -8,8 +8,8 @@ Networking stress test with [pktgen](https://www.kernel.org/doc/Documentation/ne
 ```
 Pktgen generate UDP packets so system will naturally send ICMP replies, which can saturate unnecessarily your intranet, to avoid these replies we **should** drop pktgen traffic *after* it's accounted in NETFLOW:
 ```
- # iptables -I INPUT -s 10.0.0.0/8 -j DROP
- # iptables -I OUTPUT -d 10.0.0.0/8 -j DROP
+ virtual# iptables -I INPUT -s 10.0.0.0/8 -j DROP
+ virtual# iptables -I OUTPUT -d 10.0.0.0/8 -j DROP
 ```
 **After** that's done **insert** NETFLOW target so it goes **before** DROP target in INPUT chain.
 
@@ -52,3 +52,9 @@ This script will generate UDP packets on **vnet2** device (which is device if pa
 
 Useful links:
 * https://www.kernel.org/doc/Documentation/networking/scaling.txt
+
+It could be useful to do something like this:
+```
+ virtual# head /sys/class/net/*/queues/rx-*/rps_cpus
+ virtual# echo f > /sys/class/net/eth0/queues/rx-0/rps_cpus
+```
