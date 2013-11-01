@@ -16,7 +16,7 @@ Pktgen generate UDP packets so system will naturally send ICMP replies, which ca
 #### KVM Host Hardware Node:
 ```
 75: vnet2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 500
-    link/ether YY:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
+    link/ether ZY:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
 ```
 pktgen script:
 ```
