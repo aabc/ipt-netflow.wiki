@@ -1,4 +1,4 @@
-Networking stress test with [pktgen](https://www.kernel.org/doc/Documentation/networking/pktgen.txt). Pktgen have limitations, as it can generate UDP packets only (thus TCP is untested), and it can only *inject* outgoing packets into the device. To avoid second limitation I use KVM *virtual* box (where is loaded ipt_NETFLOW.ko which needs to be tested).
+Networking stress test with [pktgen](https://www.kernel.org/doc/Documentation/networking/pktgen.txt). Pktgen have limitations, as it can generate UDP packets only (thus TCP is untested), and it can only *inject* outgoing packets into the device. To avoid second limitation I use KVM *virtual* box (where loaded ipt_NETFLOW.ko which needs to be tested).
 
 #### On virtual box under KVM:
 ```
