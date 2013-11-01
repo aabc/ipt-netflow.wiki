@@ -6,12 +6,12 @@ Networking stress test with [pktgen](https://www.kernel.org/doc/Documentation/ne
     link/ether YY:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
     inet XX.X.XXX.XX/24 brd xx.x.xxx.255 scope global eth0
 ```
-Pktgen generate UDP packets so system will naturally send ICMP replies, which can saturate unnecessarily your intranet, to avoid these replies we **should** drop pktgen traffic *after* it's accounted in NETFLOW:
+Pktgen generating UDP packets so system will naturally send ICMP (unreach) replies, which can saturate unnecessarily your intranet, to avoid these replies we **should** drop pktgen traffic *after* it's accounted in NETFLOW:
 ```
  virtual# iptables -I INPUT -s 10.0.0.0/8 -j DROP
  virtual# iptables -I OUTPUT -d 10.0.0.0/8 -j DROP
 ```
-**After** that's done **insert** NETFLOW target so it goes **before** DROP target in INPUT chain.
+Note `-I` options. **After** that's done **insert** NETFLOW target so it goes **before** DROP target in INPUT chain.
 
 #### On KVM host hardware node:
 ```
