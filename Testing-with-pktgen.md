@@ -18,9 +18,17 @@ Note `-I` options. **After** that's done **insert** NETFLOW target so it goes **
 75: vnet2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 500
     link/ether ZZ:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
 ```
+_Note_ that MAC address on the host interface will be **not** exactly the same as inside of virtual box.
+
 pktgen script:
 ```
 #!/bin/bash
+
+set -e
+
+dev=vnet2
+dst_ip=XX.X.XXX.XX
+dst_mac=YY:YY:YY:YY:YY:YY
 
 pgset() {
   echo "$@"
@@ -29,20 +37,18 @@ pgset() {
   echo "$@" > /proc/net/pktgen/$ctl
 }
 
-set -e
-
 pgset kpktgend_0 rem_device_all
-pgset kpktgend_0 add_device vnet2
+pgset kpktgend_0 add_device $dev
 
-pgset vnet2 count 0
-pgset vnet2 flag IPSRC_RND
-pgset vnet2 pkt_size 300
+pgset $dev count 0
+pgset $dev flag IPSRC_RND
+pgset $dev pkt_size 222
 
-pgset vnet2 src_min 10.0.0.1
-pgset vnet2 src_max 10.1.0.1
+pgset $dev src_min 10.0.0.0
+pgset $dev src_max 10.1.0.0
 
-pgset vnet2 dst XX.X.XXX.XX
-pgset vnet2 dst_mac YY:YY:YY:YY:YY:YY
+pgset $dev dst $dst_ip
+pgset $dev dst_mac $dst_mac
 
 pgset pgctrl start
 ```
