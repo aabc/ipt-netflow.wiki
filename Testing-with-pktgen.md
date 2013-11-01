@@ -53,7 +53,7 @@ This script will generate UDP packets on **vnet2** device (which is device if pa
 #### Etc.
 * https://www.kernel.org/doc/Documentation/networking/scaling.txt
 
-It could be useful to do something like this:
+It could be useful (for testing) to even softirq load across cpus, I do something like this (for 4 cpu box):
 ```
  virtual# head /sys/class/net/*/queues/rx-*/rps_cpus
  virtual# echo f > /sys/class/net/eth0/queues/rx-0/rps_cpus
