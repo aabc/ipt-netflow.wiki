@@ -1,6 +1,6 @@
 Networking stress test with [pktgen](https://www.kernel.org/doc/Documentation/networking/pktgen.txt). Pktgen have limitations, as it can generate UDP packets only (thus TCP is untested), and it can only *inject* outgoing packets into the device. To avoid second limitation I use KVM *virtual* box (where is loaded ipt_NETFLOW.ko which needs to be tested).
 
-#### Virtual box under KVM:
+#### On virtual box under KVM:
 ```
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
     link/ether YY:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
@@ -13,7 +13,7 @@ Pktgen generate UDP packets so system will naturally send ICMP replies, which ca
 ```
 **After** that's done **insert** NETFLOW target so it goes **before** DROP target in INPUT chain.
 
-#### KVM Host Hardware Node:
+#### On KVM host hardware node:
 ```
 75: vnet2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 500
     link/ether ZZ:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
