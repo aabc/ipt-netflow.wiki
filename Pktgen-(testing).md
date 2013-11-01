@@ -6,7 +6,7 @@ Networking stress test with [pktgen](https://www.kernel.org/doc/Documentation/ne
     link/ether YY:YY:YY:YY:YY:YY brd ff:ff:ff:ff:ff:ff
     inet XX.X.XXX.XX/24 brd xx.x.xxx.255 scope global eth0
 ```
-Pktgen generate UDP packets so system will naturally send ICMP replies, which can saturate unneedingly your intranet, to avoid these replies we **should** drop pktgen traffic *after* it's accounted in NETFLOW:
+Pktgen generate UDP packets so system will naturally send ICMP replies, which can saturate unnecessarily your intranet, to avoid these replies we **should** drop pktgen traffic *after* it's accounted in NETFLOW:
 ```
  # iptables -I INPUT -s 10.0.0.0/8 -j DROP
  # iptables -I OUTPUT -d 10.0.0.0/8 -j DROP
@@ -46,6 +46,6 @@ pgset vnet2 dst_mac YY:YY:YY:YY:YY:YY
 
 pgset pgctrl start
 ```
-Note that **vnet2**, **XX.X.XXX.XX**, and **YY:YY:YY:YY:YY:YY** shoudl be replaced with appropriate strings.
+Note that **vnet2**, **XX.X.XXX.XX**, and **YY:YY:YY:YY:YY:YY** should be replaced with appropriate strings.
 
 This script will generate UDP packets on **vnet2** device (which is device if particular virtual machine), source will be random IPs in the network **10.0.0.0/16**, destination will be virtual box's IP **XX.X.XXX.XX**.
