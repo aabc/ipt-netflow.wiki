@@ -11,12 +11,13 @@ Next, mirror traffic into mtun device using `tc` action **mirred**. Example:
 ```bash
 trafsource:~# tc qdisc add dev eth0 ingress
 trafsource:~# tc filter add dev eth0 parent ffff: protocol ip prio 10 u32 match ip protocol 6 0xff flowid 1:2 action mirred egress mirror dev mtun
+trafsource:~# tc -s filter ls dev eth0 parent ffff:
 ```
 This mirrors _ingress_ TCP (protocol 6) traffic from _eth0_ only. Be careful not to mirror *any* IP egress traffic from eth0 if mtun is also working over eth0, because you will get infinite loop, as IPIP is IP too, and it will start to mirror itself.
 
 On the target box you should account in raw `PREROUTING` chain:
 ```bash
-testbox:~# iptables -t raw -I PREROUTING -j NETFLOW
+  testbox:~# iptables -t raw -I PREROUTING -j NETFLOW
 ```
 Be careful that your test box doesn't send replies on foreign traffic.
 
