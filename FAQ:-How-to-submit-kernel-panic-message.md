@@ -9,7 +9,7 @@ Please attach full kernel message log **with** actual `ipt_NETFLOW.ko` binary.
 * `ipt_NETFLOW.ko` binary is usually resides in `/lib/modules/$(uname -r)/extra` dir, or where you compiled it.
 
 * Example kernel message:
-```
+```bash
 Nov  3 15:28:21 x kernel: [82720.255973] ipt_NETFLOW version v1.8-75-g626dbdd, srcversion E97F99E2F369A4484CA0A30
 Nov  3 15:28:21 x kernel: [82720.255979] ipt_NETFLOW: hashsize 2097152
 Nov  3 15:28:21 x kernel: [82720.267075] netflow: registered: /proc/net/stat/ipt_netflow
