@@ -7,7 +7,15 @@ trafsource:~# ip -s tun show mtun
    testbox:~# ip link set mtun up
    testbox:~# ip -s tun show mtun
 ```
-Change `1.2.3.4` and `2.3.4.5` to your real IP addresses. No `ip addr add` or `ip route add` is required for just mirroring, (but you may add it for tunnel testing).
+Change `1.2.3.4` and `2.3.4.5` to your real IP addresses. Note that **no** `ip addr add` or `ip route add` is required for just mirroring, (but you may add it for tunnel testing). Example:
+```bash
+trafsource:~# ip addr add dev mtun 10.13.2.1
+trafsource:~# ip route add 10.13.1.0/24 dev mtun
+   testbox:~# ip addr add dev mtun 10.13.1.1
+   testbox:~# ip route add 10.13.2.0/24 dev mtun
+trafsource:~# ping 10.13.2.1
+   testbox:~# ping 10.13.1.1
+```
 
 Next, mirror traffic into _mtun_ device using `tc` action **mirred**. Example:
 ```bash
@@ -24,6 +32,6 @@ On the target box you should account in raw `PREROUTING` chain:
 Be careful that your test box doesn't send replies on foreign traffic.
 
 ##### Useful Links:
-* tc manuals: http://lartc.org/
 * mirred explanation: http://ldd6410.googlecode.com/svn/trunk/utils/iproute2/doc/actions/mirred-usage
+* tc manuals: http://lartc.org/
 * IPIP tunnel setup: http://my.safaribooksonline.com/book/operating-systems-and-server-administration/linux/0596004613/networking/linuxsvrhack-chp-4-sect-6
