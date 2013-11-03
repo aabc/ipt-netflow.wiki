@@ -17,7 +17,7 @@ This mirrors _ingress_ TCP (protocol 6) traffic from _eth0_ only. Be careful not
 
 On the target box you should account in raw `PREROUTING` chain:
 ```bash
-  testbox:~# iptables -t raw -I PREROUTING -j NETFLOW
+   testbox:~# iptables -t raw -I PREROUTING -j NETFLOW
 ```
 Be careful that your test box doesn't send replies on foreign traffic.
 
