@@ -2,7 +2,7 @@
 * Github homepage: https://github.com/aabc/ipt-netflow/
 
 * Informative Wiki pages: https://github.com/aabc/ipt-netflow/wiki
-#### Bugs
+#### Bugs and Feature requests
 * Submit bugs there: https://sourceforge.net/p/ipt-netflow/bugs-requests-patches/
 * Or submit bugs there: https://github.com/aabc/ipt-netflow/issues
 #### Discussion
