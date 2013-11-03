@@ -1,9 +1,11 @@
 You can mirror traffic from one linux host to your test box using `tc` **mirred** action. First create tunnel, *IPIP* example:
 ```bash
-   testbox:~# ip tun add mtun mode ipip local 1.2.3.4 remote 2.3.4.5 dev eth0
-   testbox:~# ip link set mtun up
 trafsource:~# ip tun add mtun mode ipip local 2.3.4.5 remote 1.2.3.4 dev eth0
 trafsource:~# ip link set mtun up
+trafsource:~# ip -s tun show mtun
+   testbox:~# ip tun add mtun mode ipip local 1.2.3.4 remote 2.3.4.5 dev eth0
+   testbox:~# ip link set mtun up
+   testbox:~# ip -s tun show mtun
 ```
 Change `1.2.3.4` and `2.3.4.5` to your real IP addresses. No `ip addr add` or `ip route add` is required for just mirroring, (but you may add it for tunnel testing).
 
