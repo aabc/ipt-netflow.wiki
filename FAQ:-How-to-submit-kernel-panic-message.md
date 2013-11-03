@@ -6,7 +6,7 @@ Please attach full kernel message log **with** actual `ipt_NETFLOW.ko` binary.
 
 * To get kernel messages in separate log file, ex. `/var/log/kern`, edit your `/etc/syslog.conf` to add line like: `kern.*  /var/log/kern`, and restart syslogd.
 
-* `ipt_NETFLOW.ko` binary is usually resides in `/lib/modules/$(uname -r)/extra` dir.
+* `ipt_NETFLOW.ko` binary is usually resides in `/lib/modules/$(uname -r)/extra` dir, or where you compiled it.
 
 * Example kernel message:
 ```
