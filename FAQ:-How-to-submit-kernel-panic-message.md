@@ -1,10 +1,12 @@
 Please attach full kernel message log **with** actual `ipt_NETFLOW.ko` binary.
 
-Kernel message (`/var/log/kern` on some systems, or console output, or `dmesg` output) most preferable is to be _since module load_ and including module _version_ string.  Binary is important and required to decode stack trace, code dump, and meaning of registers.
+* Kernel message (`/var/log/kern` on some systems, or console output, or `dmesg` output) most preferable is to be _since module load_ and including module _version_ string.  Binary is important and required to decode stack trace, code dump, and meaning of registers.
 
-To get kernel messages on serial console add `console=ttyS0,115200` to kernel boot command line.
+* To get kernel messages on serial console add `console=ttyS0,115200` to kernel boot command line.
 
-To get kernel messages in separate log file, ex. `/var/log/kern`, edit your `/etc/syslog.conf` to add line like: `kern.*  /var/log/kern`, and restart syslogd.
+* To get kernel messages in separate log file, ex. `/var/log/kern`, edit your `/etc/syslog.conf` to add line like: `kern.*  /var/log/kern`, and restart syslogd.
+
+* `ipt_NETFLOW.ko` binary is usually resides in `/lib/modules/$(uname -r)/extra` dir.
 
 * Example kernel message:
 ```
@@ -101,5 +103,3 @@ Nov  3 15:29:56 x kernel: [82815.104008]  [<ffffffff816c1367>] start_secondary+0
 Nov  3 15:29:56 x kernel: [82815.104008] Code: 00 eb 15 66 0f 1f 44 00 00 bf 58 89 41 00 e8 b6 51 32 00 83 eb 01 74 15 be 00 01 00 00 48 c7 c7 a0 1c d0 81 e8 70 7c 32 00 85 c0 <74> dc f0 80 25 34 d8 e4 00 fe 5b 5d c3 90 66 66 66 66 90 55 48
 ```
 Please include full content if it's longer in your case.
-
-* `ipt_NETFLOW.ko` binary is usually resides in `/lib/modules/$(uname -r)/extra` dir.
