@@ -16,6 +16,7 @@ trafsource:~# ip route add 10.13.1.0/24 dev mtun
 trafsource:~# ping 10.13.2.1
    testbox:~# ping 10.13.1.1
 ```
+You may wish to remove it after tunnel testing is done.
 
 Next, mirror traffic into _mtun_ device using `tc` action **mirred**. Example:
 ```bash
