@@ -23,3 +23,4 @@ Be careful that your test box doesn't send replies on foreign traffic.
 ##### Useful Links:
 * tc manuals: http://lartc.org/
 * mirred explanation: http://ldd6410.googlecode.com/svn/trunk/utils/iproute2/doc/actions/mirred-usage
+* IPIP tunnel setup: http://my.safaribooksonline.com/book/operating-systems-and-server-administration/linux/0596004613/networking/linuxsvrhack-chp-4-sect-6
