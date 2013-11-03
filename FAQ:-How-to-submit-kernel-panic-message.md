@@ -14,7 +14,7 @@ Nov  3 15:28:21 x kernel: [82720.255973] ipt_NETFLOW version v1.8-75-g626dbdd, s
 Nov  3 15:28:21 x kernel: [82720.255979] ipt_NETFLOW: hashsize 2097152
 Nov  3 15:28:21 x kernel: [82720.267075] netflow: registered: /proc/net/stat/ipt_netflow
 Nov  3 15:28:21 x kernel: [82720.267094] netflow: registered: sysctl net.netflow
-Nov  3 15:28:21 x kernel: [82720.267298] ipt_NETFLOW: added destination 193.108.39.8:20001
+Nov  3 15:28:21 x kernel: [82720.267298] ipt_NETFLOW: added destination 1.2.3.4:2055
 Nov  3 15:28:21 x kernel: [82720.267332] ipt_NETFLOW protocol version 5 (NetFlow) enabled.
 Nov  3 15:28:21 x kernel: [82720.267341] ipt_NETFLOW is loaded.
 Nov  3 15:29:56 x kernel: [82815.104006] INFO: rcu_sched self-detected stall on CPU { 7}  (t=15000 jiffies g=173289 c=173288 q=3308)
