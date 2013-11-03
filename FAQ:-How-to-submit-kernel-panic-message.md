@@ -2,9 +2,9 @@ Please attach full kernel message log **with** actual `ipt_NETFLOW.ko` binary.
 
 Kernel message (`/var/log/kern` on some systems, or console output, or `dmesg` output) most preferable is to be _since module load_ and including module _version_ string.  Binary is important and required to decode stack trace and "Code" dump and meaning of registers.
 
-To get kernel messages on serial console add `console=ttyS0,115200` to kernel command line.
+To get kernel messages on serial console add `console=ttyS0,115200` to kernel boot command line.
 
-To get kernel messages in separate file, ex. `/var/log/kern`, edit your `/etc/syslog.conf` to add line: `kern.*  /var/log/kern`, and restart syslogd.
+To get kernel messages in separate log file, ex. `/var/log/kern`, edit your `/etc/syslog.conf` to add line like: `kern.*  /var/log/kern`, and restart syslogd.
 
 * Example kernel message:
 ```
