@@ -9,7 +9,7 @@ trafsource:~# ip -s tun show mtun
 ```
 Change `1.2.3.4` and `2.3.4.5` to your real IP addresses. No `ip addr add` or `ip route add` is required for just mirroring, (but you may add it for tunnel testing).
 
-Next, mirror traffic into mtun device using `tc` action **mirred**. Example:
+Next, mirror traffic into _mtun_ device using `tc` action **mirred**. Example:
 ```bash
 trafsource:~# tc qdisc add dev eth0 ingress
 trafsource:~# tc filter add dev eth0 parent ffff: protocol ip prio 10 u32 match ip protocol 6 0xff flowid 1:2 action mirred egress mirror dev mtun
