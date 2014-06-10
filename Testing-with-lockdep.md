@@ -94,4 +94,4 @@ If you encounter locking problem message will be written into `dmesg` (and also 
 ...
 ```
 
-Just mail its full content to me for investigations.
+Just *mail its full content to me* for investigations. Preferable with module binary itself (`ipt_NETFLOW.ko`), this is required to resolve strings like `netflow_sendmsg+0x5e`.
