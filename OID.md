@@ -10,6 +10,6 @@ OID-IRI notation | /ISO/Identified-Organization/6/1/4/1/37476/FreeSub/10
 
 ## Subsequent OIDs in usage
 
-OID | MIB
-----|----
-1.3.6.1.4.1.37476.9000.10.1 | [IPT-NETFLOW-MIB](https://github.com/aabc/ipt-netflow/blob/master/IPT-NETFLOW-MIB.my)
+OID | MIB | Module
+----|-----|--------
+1.3.6.1.4.1.37476.9000.10.1 | [IPT-NETFLOW-MIB](https://github.com/aabc/ipt-netflow/blob/master/IPT-NETFLOW-MIB.my) | iptNetflowMIB
