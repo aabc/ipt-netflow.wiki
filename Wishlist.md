@@ -7,7 +7,8 @@ Possible development directions:
 - [x] ip and tcp options for flows (for v9);
 - [x] nexthop field;
 - [ ] <s>arptables, brtables; (not really needed)</s>
-- [x] Flow sampling h(ttp://tools.ietf.org/html/rfc7014)
+- [x] Flow sampling (http://tools.ietf.org/html/rfc7014)
+ - [x] Deterministic; Random; Hash sampling modes
 - [x] Option Templates
  - [x] Metering Statistics, Metering Reliability Statistics, Exporting Reliability Statistics
  - [x] Flow sampling mode
