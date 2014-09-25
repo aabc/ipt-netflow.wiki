@@ -7,16 +7,24 @@ Possible development directions:
 - [x] ip and tcp options for flows (for v9);
 - [x] nexthop field;
 - [ ] <s>arptables, brtables; (not really needed)</s>
-- [x] Flow sampling;
-- [x] Option Templates;
+- [x] Flow sampling h(ttp://tools.ietf.org/html/rfc7014)
+- [x] Option Templates
  - [x] Metering Statistics, Metering Reliability Statistics, Exporting Reliability Statistics
  - [x] Flow sampling mode
  - [x] Interfaces Names
  - [x] Meering/Exporting process identification (for version string)
-- [x] SNMP support;
+- [x] SNMP support:
+ - [ ] <s>IPFIX-MIB</s>
  - [x] IPT-NETFLOW-MIB
  - [x] /proc interface for snmp values
  - [x] net-snmp plug-in (dlmod)
+ - [x] allocate OID
  - [ ] PEN
-- [ ] split destinations;
-- [ ] TCP, SCTP destination;
+- [ ] split destinations
+- [ ] TCP, SCTP destination
+- [ ] Obscure IPFIX data
+ - [ ] IPFIX Geolocation (http://tools.ietf.org/html/draft-irtf-nmrg-location-ipfix-01)
+ - [ ] TCP metring stat (http://tools.ietf.org/html/draft-akhter-opsawg-perfmon-ipfix-03)
+ - [ ] minimumTTL/maximumTTL http://tools.ietf.org/html/rfc5102#page-4
+- [ ] CPU run for exporter (probably don't need)
+- [ ] SO_PRIORITY for expoting socket
