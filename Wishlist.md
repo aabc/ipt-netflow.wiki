@@ -13,6 +13,10 @@ Possible development directions:
  - [x] Flow sampling mode
  - [x] Interfaces Names
  - [x] Meering/Exporting process identification (for version string)
-- [x] SNMP support; (probably net-snmp plug-in)
+- [x] SNMP support;
+ - [x] IPT-NETFLOW-MIB
+ - [x] /proc interface for snmp values
+ - [x] net-snmp plug-in (dlmod)
+ - [ ] PEN
 - [ ] split destinations;
 - [ ] TCP, SCTP destination;
