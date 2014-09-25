@@ -6,7 +6,7 @@ Possible development directions:
 - [x] NAT start/stop events (NEL) support; for both v9 and v5 protocol;
 - [x] ip and tcp options for flows (for v9);
 - [x] nexthop field;
-- <s>[ ] arptables, brtables; (not really needed)</s>
+- [ ] <s>arptables, brtables; (not really needed)</s>
 - [x] Flow sampling;
 - [x] Option Templates;
  - [x] Metering Statistics, Metering Reliability Statistics, Exporting Reliability Statistics
