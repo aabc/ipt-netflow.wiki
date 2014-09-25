@@ -11,8 +11,8 @@ Possible development directions:
  - [x] Deterministic; Random; Hash sampling modes
 - [x] Option Templates
  - [x] Metering Statistics, Metering Reliability Statistics, Exporting Reliability Statistics
- - [x] Flow sampling mode
- - [x] Interfaces Names
+ - [x] Flow sampling mode info
+ - [x] Interfaces Names/Descriptions
  - [x] Meering/Exporting process identification (for version string)
 - [x] SNMP support:
  - [ ] <s>IPFIX-MIB</s>
