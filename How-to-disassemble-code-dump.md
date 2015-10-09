@@ -85,3 +85,4 @@ Disassembly of section .data:
 
 ### Additional info:
 * https://www.kernel.org/doc/Documentation/oops-tracing.txt
+* http://magazine.redhat.com/2007/08/15/a-quick-overview-of-linux-kernel-crash-dump-analysis/
