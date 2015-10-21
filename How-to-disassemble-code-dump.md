@@ -86,3 +86,4 @@ Disassembly of section .data:
 ### Additional info:
 * https://www.kernel.org/doc/Documentation/oops-tracing.txt
 * http://people.netfilter.org/hawk/presentations/debugging_conf2013/debug2013_kernel_panic_decode_JesperBrouer.pdf
+* http://www.slideshare.net/ennael/2013-kernel-recipesoops
