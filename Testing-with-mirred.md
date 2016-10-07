@@ -40,4 +40,4 @@ Be careful that your test box doesn't send replies on foreign traffic.
 * mirred explanation: http://ldd6410.googlecode.com/svn/trunk/utils/iproute2/doc/actions/mirred-usage
 * tc manuals: http://lartc.org/
 * IPIP tunnel setup: http://my.safaribooksonline.com/book/operating-systems-and-server-administration/linux/0596004613/networking/linuxsvrhack-chp-4-sect-6
-* Full traffic mirroring example (part *Traditional bridging*) http://backreference.org/2014/06/17/port-mirroring-with-linux-bridges/
+* Bidirectional mirroring example (part *Traditional bridging*) http://backreference.org/2014/06/17/port-mirroring-with-linux-bridges/
