@@ -37,7 +37,7 @@ This mirrors _ingress_ TCP (_protocol 6_) traffic from _eth0_ only. Be careful n
 Be careful that your test box doesn't send replies on foreign traffic.
 
 ##### Useful Links:
-* mirred explanation: http://ldd6410.googlecode.com/svn/trunk/utils/iproute2/doc/actions/mirred-usage
-* tc manuals: http://lartc.org/
+* mirred explanation: https://github.com/shemminger/iproute2/blob/master/doc/actions/mirred-usage
+* tc manuals: http://lartc.org/, tc-mirred: http://man7.org/linux/man-pages/man8/mirred.8.html
 * IPIP tunnel setup: http://my.safaribooksonline.com/book/operating-systems-and-server-administration/linux/0596004613/networking/linuxsvrhack-chp-4-sect-6
 * Bidirectional mirroring example (part *Traditional bridging*) http://backreference.org/2014/06/17/port-mirroring-with-linux-bridges/
